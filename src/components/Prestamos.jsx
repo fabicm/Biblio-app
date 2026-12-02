@@ -1,7 +1,8 @@
-import { prestamosActivos } from '../domain/prestamos.js'
+import { prestamosActivos } from '../domain/Prestamos.js'
 import { formatoFecha } from '../domain/fechas.js'
+import Boton from './boton.jsx' // NUEVO
 
-export default function Prestamos({ datos, usuario }) {
+export default function Prestamos({ datos, usuario, onCancelar }) { // NUEVO: onCancelar
   const lista = prestamosActivos(datos.prestamos, usuario)
   const libroDe = (p) => datos.libros.find((l) => l.id === p.libroId)
 
@@ -19,8 +20,19 @@ export default function Prestamos({ datos, usuario }) {
             return (
               <li key={p.id} className="rounded-lg bg-tarjeta p-4 shadow">
                 <p className="font-semibold">{libro.titulo}</p>
-                <p className="text-base">{libro.autor}</p>
+                <p className="text-sm">{libro.autor}</p>
                 <p className="mt-2">Devolución: {formatoFecha(p.vence)}</p>
+                {onCancelar && ( // NUEVO
+                  <div className="mt-3">
+                    <Boton
+                      variante="peligro"
+                      onClick={() => onCancelar(p.id)}
+                      aria-label={'Cancelar reserva de ' + libro.titulo}
+                    >
+                      Cancelar reserva
+                    </Boton>
+                  </div>
+                )}
               </li>
             )
           })}
