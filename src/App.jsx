@@ -1,35 +1,19 @@
 import { useState } from 'react'
 import { crearSeed } from './data/seed.js'
-import { cargar, guardar, borrar } from './data/storage.js'
 import { hoyISO } from './domain/fechas.js'
-import { reservarLibro, cancelarPrestamo } from './domain/prestamos.js'
-import Boton from './components/Boton.jsx'
+import { reservarLibro } from './domain/prestamos.js'
 import FormReserva from './components/FormReserva.jsx'
 import Prestamos from './components/Prestamos.jsx'
 
-const USUARIO = 'ana'
+const USUARIO = 'ana' // la persona con sesión iniciada (el MVP no tiene login)
 
 export default function App({ hoy = hoyISO() }) {
   const semilla = crearSeed(hoy)
-  const [prestamos, setPrestamos] = useState(() => cargar('prestamos', semilla.prestamos))
+  const [prestamos, setPrestamos] = useState(semilla.prestamos)
   const datos = { ...semilla, prestamos }
 
-  function actualizar(lista) {
-    setPrestamos(lista)
-    guardar('prestamos', lista)
-  }
-
   function reservar(libroId) {
-    actualizar(reservarLibro(prestamos, { libroId, usuario: USUARIO, hoy }))
-  }
-
-  function cancelar(id) {
-    actualizar(cancelarPrestamo(prestamos, id))
-  }
-
-  function restablecer() {
-    borrar('prestamos')
-    setPrestamos(semilla.prestamos)
+    setPrestamos(reservarLibro(prestamos, { libroId, usuario: USUARIO, hoy }))
   }
 
   return (
@@ -39,12 +23,7 @@ export default function App({ hoy = hoyISO() }) {
       </header>
       <main className="flex-1 p-4">
         <FormReserva libros={datos.libros} onReservar={reservar} />
-        <Prestamos datos={datos} usuario={USUARIO} onCancelar={cancelar} />
-        <div className="mt-6">
-          <Boton variante="suave" onClick={restablecer}>
-            Restablecer datos de ejemplo
-          </Boton>
-        </div>
+        <Prestamos datos={datos} usuario={USUARIO} />
       </main>
     </div>
   )
