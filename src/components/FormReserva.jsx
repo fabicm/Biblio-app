@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Boton from './boton.jsx'
+import Boton from './Boton.jsx'
 
 export default function FormReserva({ libros, onReservar }) {
   const [libroId, setLibroId] = useState('')

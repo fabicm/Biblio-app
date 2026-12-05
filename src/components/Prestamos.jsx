@@ -1,6 +1,6 @@
-import { prestamosActivos } from '../domain/Prestamos.js'
+import { prestamosActivos } from '../domain/prestamos.js'
 import { formatoFecha } from '../domain/fechas.js'
-import Boton from './boton.jsx' // NUEVO
+import Boton from './Boton.jsx' // NUEVO
 
 export default function Prestamos({ datos, usuario, onCancelar }) { // NUEVO: onCancelar
   const lista = prestamosActivos(datos.prestamos, usuario)

@@ -21,4 +21,4 @@ export function reservarLibro(prestamos, { libroId, usuario, hoy }) {
 }
 export function cancelarPrestamo(prestamos, id) {
   return prestamos.filter((p) => p.id !== id)
-}
+}                                                                 

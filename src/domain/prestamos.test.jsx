@@ -1,5 +1,5 @@
 import { crearSeed } from '../data/seed.js'
-import { prestamosActivos } from './Prestamos.js'
+import { prestamosActivos } from './prestamos.js'
 
 const hoy = '2026-11-25'
 
